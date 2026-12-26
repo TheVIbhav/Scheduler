@@ -15,3 +15,7 @@ li { display: flex; gap: 12px; }
 li span { width: 80px; flex: none; color: #666; }
 .empty, .preview { color: #666; margin: 4px 0; }
 .link { background: none; border: 0; color: #2563eb; padding: 12px 0; }
+li { flex-wrap: wrap; align-items: center; padding: 3px 0; }
+.actions { margin-left: auto; display: flex; gap: 6px; }
+.small { font-size: 13px; padding: 2px 8px; background: #fff; border-color: #ccc; color: #444; }
+.danger { border-color: #dc2626; color: #dc2626; }

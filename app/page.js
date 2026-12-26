@@ -19,6 +19,8 @@ export default function Home() {
   const [saving, setSaving] = useState(false);
   const [subscription, setSubscription] = useState('');
 
+  const [confirming, setConfirming] = useState(null);
+
   useEffect(() => setWeek(mondayOf(new Date())), []);
 
   const load = useCallback(async () => {
@@ -58,6 +60,14 @@ export default function Home() {
     setMessage(`Saved "${title}".`);
     setWeek(mondayOf(start));
     if (+mondayOf(start) === +week) load();
+  }
+
+  async function remove(id, title) {
+    setConfirming(null);
+    const res = await fetch(`/api/events?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
+    if (!res.ok) return setMessage('Could not delete. Please try again.');
+    setMessage(`Deleted "${title}".`);
+    load();
   }
 
   async function enableReminders() {
@@ -112,6 +122,21 @@ export default function Home() {
                 <li key={e.id}>
                   <span>{e.start.date ? 'All day' : fmtTime(new Date(e.start.dateTime))}</span>
                   <a href={e.htmlLink} target="_blank" rel="noreferrer">{e.summary || '(no title)'}</a>
+                  {confirming === `${key} ${e.id}` ? (
+                    <div className="actions">
+                      <button className="small danger" onClick={() => remove(e.id, e.summary || '(no title)')}>
+                        {e.recurringEventId ? 'Only this one' : 'Yes, delete'}
+                      </button>
+                      {e.recurringEventId && (
+                        <button className="small danger" onClick={() => remove(e.recurringEventId, e.summary || '(no title)')}>All repeats</button>
+                      )}
+                      <button className="small" onClick={() => setConfirming(null)}>Cancel</button>
+                    </div>
+                  ) : (
+                    <div className="actions">
+                      <button className="small" onClick={() => setConfirming(`${key} ${e.id}`)}>Delete</button>
+                    </div>
+                  )}
                 </li>
               ))}
             </ul>

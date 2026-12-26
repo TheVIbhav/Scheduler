@@ -31,3 +31,15 @@ export async function POST(request) {
     return Response.json({ error: e.message }, { status: 502 });
   }
 }
+
+export async function DELETE(request) {
+  if (!isSignedIn(request)) return Response.json({ error: 'signin' }, { status: 401 });
+  const id = new URL(request.url).searchParams.get('id');
+  if (!id) return Response.json({ error: 'Missing event' }, { status: 400 });
+  try {
+    await calendar(`/calendars/primary/events/${encodeURIComponent(id)}`, { method: 'DELETE' });
+    return Response.json({ ok: true });
+  } catch (e) {
+    return Response.json({ error: e.message }, { status: 502 });
+  }
+}
