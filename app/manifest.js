@@ -1,7 +1,7 @@
 export default function manifest() {
   return {
-    name: 'My Week',
-    short_name: 'My Week',
+    name: 'Vibhav ka Calendar',
+    short_name: 'Vibhav ka Calendar',
     start_url: '/',
     display: 'standalone',
     background_color: '#ffffff',
