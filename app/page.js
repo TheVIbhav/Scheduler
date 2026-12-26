@@ -72,12 +72,12 @@ export default function Home() {
     }
   }
 
-  if (signedOut) return <main><h1>My Week</h1><a className="button" href="/api/auth/login">Sign in with Google</a></main>;
+  if (signedOut) return <main><h1>Vibhav ka Calendar</h1><a className="button" href="/api/auth/login">Sign in with Google</a></main>;
   if (!week) return null;
 
   return (
     <main>
-      <h1>My Week</h1>
+      <h1>Vibhav ka Calendar</h1>
       <form onSubmit={save}>
         <input value={text} onChange={(e) => { setText(e.target.value); setMessage(''); }} placeholder="xyz on Friday 4pm" aria-label="Commitment" />
         {parsed && <p className="preview">{parsed.title}: {fmtDay(parsed.start)}{parsed.allDay ? ', all day' : `, ${fmtTime(parsed.start)}`}</p>}
