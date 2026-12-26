@@ -122,7 +122,7 @@ export default function Home() {
                 <li key={e.id}>
                   <span>{e.start.date ? 'All day' : fmtTime(new Date(e.start.dateTime))}</span>
                   <a href={e.htmlLink} target="_blank" rel="noreferrer">{e.summary || '(no title)'}</a>
-                  {confirming === `${key} ${e.id}` ? (
+                    {e.extra ? <small className="actions">BU</small> : confirming === `${key} ${e.id}` ? (
                     <div className="actions">
                       <button className="small danger" onClick={() => remove(e.id, e.summary || '(no title)')}>
                         {e.recurringEventId ? 'Only this one' : 'Yes, delete'}
